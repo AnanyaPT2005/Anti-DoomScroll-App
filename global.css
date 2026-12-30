@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* RGB channels so tailwind.config.ts can add alpha; lib/theme.ts mirrors them as hex. Mindful: a quiet violet-tinted
+   ground with the purple accent #534AB7. */
+@layer base {
+  :root {
+    --background: 246 245 250;
+    --foreground: 27 25 48;
+    --card: 255 255 255;
+    --card-foreground: 27 25 48;
+    --primary: 83 74 183;
+    --primary-foreground: 255 255 255;
+    --secondary: 233 231 242;
+    --secondary-foreground: 27 25 48;
+    --muted: 233 231 242;
+    --muted-foreground: 97 94 120;
+    --destructive: 200 16 46;
+    --destructive-foreground: 255 255 255;
+    --border: 228 226 238;
+    --input: 236 234 244;
+  }
+
+  .dark:root {
+    --background: 17 15 28;
+    --foreground: 242 240 250;
+    --card: 28 25 48;
+    --card-foreground: 242 240 250;
+    --primary: 169 162 242;
+    --primary-foreground: 23 19 58;
+    --secondary: 42 38 64;
+    --secondary-foreground: 242 240 250;
+    --muted: 42 38 64;
+    --muted-foreground: 166 162 190;
+    --destructive: 255 107 107;
+    --destructive-foreground: 42 10 10;
+    --border: 51 47 74;
+    --input: 42 38 64;
+  }
+}
+
+/* react-native-web lets Text flex-shrink (native Yoga does not), so a one-line
+   tab label in the fixed-height tab item gets squeezed and clips its glyphs. */
+[role="tablist"] [role="tab"] > div[dir] {
+  flex-shrink: 0;
+}
